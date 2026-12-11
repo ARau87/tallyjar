@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tallyjar app</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="index.html">Tally<span>jar</span></a>
+      <button class="btn quiet" id="reset">Reset demo data</button>
+    </nav>
+
+    <div class="app">
+      <section class="card">
+        <h2>Flatmates</h2>
+        <div id="people"></div>
+        <form class="row" id="person-form">
+          <input id="person-name" placeholder="Name" maxlength="16" required>
+          <button class="btn quiet" type="submit">Add person</button>
+        </form>
+        <p class="note" id="person-note"></p>
+
+        <h2 style="margin-top:24px">Add an expense</h2>
+        <form id="expense-form">
+          <div class="row">
+            <select id="paid-by" aria-label="Who paid"></select>
+            <input id="amount" type="number" min="0.01" step="0.01" placeholder="€ amount" required>
+            <input id="what" placeholder="What for" maxlength="24">
+          </div>
+          <div class="row shares" id="shares" style="margin-top:10px"></div>
+          <button class="btn" type="submit" style="margin-top:14px">Add expense</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Settle up</h2>
+        <div id="payments"></div>
+        <h3 style="margin-top:20px">Balances</h3>
+        <ul class="list" id="balances"></ul>
+        <h3 style="margin-top:20px">Expenses</h3>
+        <ul class="list" id="expenses"></ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="split.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
